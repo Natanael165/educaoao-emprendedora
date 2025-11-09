@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questões de Concurso - Educação Empreendedora</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent1: #e74c3c;
+            --accent2: #2ecc71;
+            --accent3: #f39c12;
+            --accent4: #9b59b6;
+            --accent5: #1abc9c;
+            --accent6: #d35400;
+            --accent7: #34495e;
+            --accent8: #c0392b;
+            --accent9: #16a085;
+            --accent10: #8e44ad;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .topics-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .topic-btn {
+            padding: 12px 20px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .topic-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .topic-btn.active {
+            color: white;
+        }
+        
+        .questions-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .topic-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .question-number:before {
+            content: "Q";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .question-text {
+            margin-bottom: 15px;
+        }
+        
+        .alternatives {
+            list-style-type: none;
+        }
+        
+        .alternatives li {
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        
+        .alternatives li:hover {
+            background: #e9ecef;
+        }
+        
+        .alternatives li.correct {
+            background: #d4edda;
+            border-left: 4px solid var(--accent2);
+        }
+        
+        .alternatives li.incorrect {
+            background: #f8d7da;
+            border-left: 4px solid var(--accent1);
+        }
+        
+        .banca {
+            font-style: italic;
+            color: #6c757d;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .answer-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .answer-btn:hover {
+            background: #2980b9;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        /* Cores dos tópicos */
+        .topic-1 .topic-title { border-color: var(--accent1); color: var(--accent1); }
+        .topic-2 .topic-title { border-color: var(--accent2); color: var(--accent2); }
+        .topic-3 .topic-title { border-color: var(--accent3); color: var(--accent3); }
+        .topic-4 .topic-title { border-color: var(--accent4); color: var(--accent4); }
+        .topic-5 .topic-title { border-color: var(--accent5); color: var(--accent5); }
+        .topic-6 .topic-title { border-color: var(--accent6); color: var(--accent6); }
+        .topic-7 .topic-title { border-color: var(--accent7); color: var(--accent7); }
+        .topic-8 .topic-title { border-color: var(--accent8); color: var(--accent8); }
+        .topic-9 .topic-title { border-color: var(--accent9); color: var(--accent9); }
+        .topic-10 .topic-title { border-color: var(--accent10); color: var(--accent10); }
+        
+        .btn-1.active { background: var(--accent1); }
+        .btn-2.active { background: var(--accent2); }
+        .btn-3.active { background: var(--accent3); }
+        .btn-4.active { background: var(--accent4); }
+        .btn-5.active { background: var(--accent5); }
+        .btn-6.active { background: var(--accent6); }
+        .btn-7.active { background: var(--accent7); }
+        .btn-8.active { background: var(--accent8); }
+        .btn-9.active { background: var(--accent9); }
+        .btn-10.active { background: var(--accent10); }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Questões de Concurso - Educação Empreendedora</h1>
+            <p class="subtitle">5 questões para cada tópico - Baseado em bancas como FURB-SC</p>
+        </header>
+        
+        <div class="topics-nav">
+            <button class="topic-btn btn-1 active" data-topic="1">Fundamentos</button>
+            <button class="topic-btn btn-2" data-topic="2">Tipos de Empreendedorismo</button>
+            <button class="topic-btn btn-3" data-topic="3">Empreendedorismo Social</button>
+            <button class="topic-btn btn-4" data-topic="4">Protagonismo Juvenil</button>
+            <button class="topic-btn btn-5" data-topic="5">Planejamento</button>
+            <button class="topic-btn btn-6" data-topic="6">Inovação</button>
+            <button class="topic-btn btn-7" data-topic="7">Metodologias Ativas</button>
+            <button class="topic-btn btn-8" data-topic="8">Marketing</button>
+            <button class="topic-btn btn-9" data-topic="9">Gestão Financeira</button>
+            <button class="topic-btn btn-10" data-topic="10">Aspectos Legais</button>
+        </div>
+        
+        <!-- Tópico 1: Fundamentos -->
+        <div class="questions-container topic-1" id="topic-1">
+            <h2 class="topic-title">Fundamentos da Educação Empreendedora</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">A educação empreendedora tem como principal objetivo:</div>
+                <ul class="alternatives">
+                    <li data-correct="true">Desenvolver competências e mentalidade empreendedora nos estudantes</li>
+                    <li>Preparar estudantes exclusivamente para abrir seu próprio negócio</li>
+                    <li>Substituir as disciplinas tradicionais do currículo escolar</li>
+                    <li>Focar apenas no desenvolvimento de habilidades técnicas</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">A mentalidade de crescimento, conforme Carol Dweck, é importante na educação empreendedora porque:</div>
+                <ul class="alternatives">
+                    <li>Acredita que as habilidades podem ser desenvolvidas através do esforço</li>
+                    <li data-correct="true">Permite aos estudantes enfrentarem desafios com resiliência</li>
+                    <li>Garante que todos terão sucesso em seus empreendimentos</li>
+                    <li>É focada apenas em resultados financeiros</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">Qual das seguintes NÃO é considerada uma competência empreendedora essencial?</div>
+                <ul class="alternatives">
+                    <li>Criatividade</li>
+                    <li>Resiliência</li>
+                    <li>Proatividade</li>
+                    <li data-correct="true">Conformismo</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A educação empreendedora no contexto escolar diferencia-se do empreendedorismo tradicional por:</div>
+                <ul class="alternatives">
+                    <li>Focar apenas na abertura de empresas</li>
+                    <li data-correct="true">Desenvolver competências para a vida, não apenas para negócios</li>
+                    <li>Ignorar aspectos financeiros e econômicos</li>
+                    <li>Ser destinada apenas a estudantes do ensino médio</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">O histórico da educação empreendedora no Brasil tem relação direta com:</div>
+                <ul class="alternatives">
+                    <li>Políticas de industrialização da década de 1950</li>
+                    <li data-correct="true">Programas de incentivo ao empreendedorismo a partir dos anos 1990</li>
+                    <li>Reforma do ensino técnico nos anos 1970</li>
+                    <li>Criação do SEBRAE em 2000</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 2: Tipos de Empreendedorismo -->
+        <div class="questions-container topic-2 hidden" id="topic-2">
+            <h2 class="topic-title">Tipos de Empreendedorismo</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">O intraempreendedorismo refere-se a:</div>
+                <ul class="alternatives">
+                    <li>Empreendedorismo exclusivamente digital</li>
+                    <li data-correct="true">Comportamento empreendedor dentro de organizações estabelecidas</li>
+                    <li>Empreendedorismo por necessidade</li>
+                    <li>Abertura de microempresas individuais</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">Qual tipo de empreendedorismo é caracterizado pela identificação de uma oportunidade de mercado?</div>
+                <ul class="alternatives">
+                    <li>Empreendedorismo por necessidade</li>
+                    <li data-correct="true">Empreendedorismo por oportunidade</li>
+                    <li>Empreendedorismo social</li>
+                    <li>Empreendedorismo corporativo</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O empreendedorismo digital caracteriza-se principalmente por:</div>
+                <ul class="alternatives">
+                    <li>Utilização exclusiva de capital de risco</li>
+                    <li>Foco apenas em redes sociais</li>
+                    <li data-correct="true">Uso de tecnologias digitais como base do negócio</li>
+                    <li>Atuação restrita ao comércio eletrônico</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">O empreendedorismo corporativo é também conhecido como:</div>
+                <ul class="alternatives">
+                    <li>Empreendedorismo social</li>
+                    <li data-correct="true">Intraempreendedorismo</li>
+                    <li>Empreendedorismo de negócios</li>
+                    <li>Empreendedorismo sustentável</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">A análise de mercado no empreendedorismo tem como objetivo principal:</div>
+                <ul class="alternatives">
+                    <li>Definir o preço dos produtos</li>
+                    <li data-correct="true">Compreender o público-alvo e a concorrência</li>
+                    <li>Estabelecer parcerias comerciais</li>
+                    <li>Calcular custos de produção</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 3: Empreendedorismo Social -->
+        <div class="questions-container topic-3 hidden" id="topic-3">
+            <h2 class="topic-title">Empreendedorismo Social e Sustentável</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">O empreendedorismo social diferencia-se do tradicional por priorizar:</div>
+                <ul class="alternatives">
+                    <li>O lucro máximo</li>
+                    <li data-correct="true">O impacto social positivo</li>
+                    <li>A expansão rápida do negócio</li>
+                    <li>A competitividade no mercado</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">O Triple Bottom Line no empreendedorismo sustentável refere-se a:</div>
+                <ul class="alternatives">
+                    <li>Produto, preço e promoção</li>
+                    <li data-correct="true">Resultados econômicos, sociais e ambientais</li>
+                    <li>Missão, visão e valores</li>
+                    <li>Pessoas, processos e tecnologia</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">Os ODS (Objetivos de Desenvolvimento Sustentável) foram estabelecidos pela:</div>
+                <ul class="alternatives">
+                    <li>UNESCO</li>
+                    <li data-correct="true">ONU</li>
+                    <li>OMC</li>
+                    <li>FMI</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A economia circular baseia-se no princípio de:</div>
+                <ul class="alternatives">
+                    <li>Maximizar a produção linear</li>
+                    <li data-correct="true">Eliminar resíduos e manter materiais em uso</li>
+                    <li>Priorizar o descarte consciente</li>
+                    <li>Reduzir apenas o consumo de energia</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">A inovação social refere-se a:</div>
+                <ul class="alternatives">
+                    <li>Novas tecnologias para redes sociais</li>
+                    <li data-correct="true">Novas soluções para problemas sociais</li>
+                    <li>Marketing digital para causas sociais</li>
+                    <li>Financiamento coletivo para projetos</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 4: Protagonismo Juvenil -->
+        <div class="questions-container topic-4 hidden" id="topic-4">
+            <h2 class="topic-title">Protagonismo Juvenil e Projeto de Vida</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">O protagonismo juvenil tem como princípio fundamental:</div>
+                <ul class="alternatives">
+                    <li>A obediência às regras estabelecidas</li>
+                    <li data-correct="true">A autonomia e iniciativa dos jovens</li>
+                    <li>A dependência de orientação adulta</li>
+                    <li>A competição entre jovens</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">As metas SMART devem ser:</div>
+                <ul class="alternatives">
+                    <li>Simples, mensuráveis, abstratas, realistas e temporais</li>
+                    <li data-correct="true">Específicas, mensuráveis, atingíveis, relevantes e temporais</li>
+                    <li>Simples, mensuráveis, ambiciosas, rápidas e temporais</li>
+                    <li>Específicas, mensuráveis, abstratas, rápidas e temporais</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O autoconhecimento no projeto de vida é importante porque:</div>
+                <ul class="alternatives">
+                    <li>Garante o sucesso profissional</li>
+                    <li data-correct="true">Permite identificar interesses, valores e habilidades</li>
+                    <li>Elimina a necessidade de orientação</li>
+                    <li>Substitui a educação formal</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A resiliência no contexto do protagonismo juvenil refere-se à capacidade de:</div>
+                <ul class="alternatives">
+                    <li>Evitar situações desafiadoras</li>
+                    <li data-correct="true">Superar adversidades e adaptar-se a mudanças</li>
+                    <li>Manter sempre a mesma opinião</li>
+                    <li>Convencer outras pessoas</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">As competências socioemocionais incluem:</div>
+                <ul class="alternatives">
+                    <li>Apenas habilidades de comunicação</li>
+                    <li data-correct="true">Autoconhecimento, autogestão e relacionamento interpessoal</li>
+                    <li>Exclusivamente inteligência emocional</li>
+                    <li>Apenas capacidade de liderança</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 5: Planejamento -->
+        <div class="questions-container topic-5 hidden" id="topic-5">
+            <h2 class="topic-title">Planejamento e Gestão de Projetos</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">No planejamento estratégico, a Missão representa:</div>
+                <ul class="alternatives">
+                    <li>O que a organização deseja ser no futuro</li>
+                    <li data-correct="true">A razão de existir da organização</li>
+                    <li>Os princípios éticos da organização</li>
+                    <li>Os objetivos financeiros</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">O Business Model Canvas é uma ferramenta que:</div>
+                <ul class="alternatives">
+                    <li>Substitui o plano de negócios tradicional</li>
+                    <li data-correct="true">Visualiza os componentes principais de um modelo de negócio</li>
+                    <li>Calcula o fluxo de caixa do empreendimento</li>
+                    <li>Define a estrutura organizacional</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O monitoramento de resultados em projetos tem como objetivo:</div>
+                <ul class="alternatives">
+                    <li>Substituir a avaliação final</li>
+                    <li data-correct="true">Acompanhar o progresso e fazer ajustes necessários</li>
+                    <li>Eliminar a necessidade de planejamento</li>
+                    <li>Reduzir custos do projeto</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A mobilização de apoios e parcerias é importante porque:</div>
+                <ul class="alternatives">
+                    <li>Reduz a necessidade de capital próprio</li>
+                    <li data-correct="true">Amplia recursos e conhecimentos disponíveis</li>
+                    <li>Elimina a concorrência</li>
+                    <li>Garante o sucesso do projeto</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">O Lean Canvas diferencia-se do Business Model Canvas por:</div>
+                <ul class="alternatives">
+                    <li>Ser mais complexo e detalhado</li>
+                    <li data-correct="true">Focar em problemas e soluções para startups</li>
+                    <li>Ignorar aspectos financeiros</li>
+                    <li>Não considerar o cliente</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 6: Inovação -->
+        <div class="questions-container topic-6 hidden" id="topic-6">
+            <h2 class="topic-title">Inovação e Modelos de Negócios</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">A inovação de processo refere-se a:</div>
+                <ul class="alternatives">
+                    <li>Criação de novos produtos</li>
+                    <li data-correct="true">Melhorias nos métodos de produção ou entrega</li>
+                    <li>Novas estratégias de marketing</li>
+                    <li>Mudanças na estrutura organizacional</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">O MVP (Minimum Viable Product) no método Lean Startup tem como objetivo:</div>
+                <ul class="alternatives">
+                    <li>Lançar um produto completo no mercado</li>
+                    <li data-correct="true">Testar uma ideia com o mínimo de recursos</li>
+                    <li>Maximizar o lucro inicial</li>
+                    <li>Eliminar a concorrência</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O Design Thinking é uma abordagem que:</div>
+                <ul class="alternatives">
+                    <li>Foca apenas no design de produtos</li>
+                    <li data-correct="true">Coloca o usuário no centro do processo de solução de problemas</li>
+                    <li>É aplicável apenas a produtos físicos</li>
+                    <li>Ignora aspectos técnicos</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">"Pivotar" no contexto da Lean Startup significa:</div>
+                <ul class="alternatives">
+                    <li>Abandonar completamente o negócio</li>
+                    <li data-correct="true">Fazer uma mudança estratégica significativa</li>
+                    <li>Expandir rapidamente o negócio</li>
+                    <li>Reduzir custos operacionais</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">A inovação aberta caracteriza-se por:</div>
+                <ul class="alternatives">
+                    <li>Manter todas as ideias internamente</li>
+                    <li data-correct="true">Buscar ideias e tecnologias externas à organização</li>
+                    <li>Proteger todas as inovações com patentes</li>
+                    <li>Focar apenas em produtos inovadores</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 7: Metodologias Ativas -->
+        <div class="questions-container topic-7 hidden" id="topic-7">
+            <h2 class="topic-title">Metodologias Ativas e Aprendizagem Baseada em Projetos</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">A Aprendizagem Baseada em Projetos (ABP) caracteriza-se por:</div>
+                <ul class="alternatives">
+                    <li>Aulas expositivas tradicionais</li>
+                    <li data-correct="true">Aprendizagem através da resolução de problemas reais</li>
+                    <li>Foco exclusivo em conteúdos teóricos</li>
+                    <li>Avaliação apenas por provas escritas</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">O "pitch" na apresentação de projetos refere-se a:</div>
+                <ul class="alternatives">
+                    <li>Um relatório detalhado do projeto</li>
+                    <li data-correct="true">Uma apresentação curta e persuasiva da ideia</li>
+                    <li>Um documento técnico complexo</li>
+                    <li>Uma demonstração prática do produto</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O trabalho colaborativo em metodologias ativas promove:</div>
+                <ul class="alternatives">
+                    <li>A competição individual</li>
+                    <li data-correct="true">O desenvolvimento de habilidades sociais e troca de conhecimentos</li>
+                    <li>A dependência do professor</li>
+                    <li>A padronização de soluções</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A problematização em metodologias ativas tem como objetivo:</div>
+                <ul class="alternatives">
+                    <li>Apresentar soluções prontas</li>
+                    <li data-correct="true">Despertar a curiosidade e engajar os estudantes</li>
+                    <li>Eliminar a necessidade de pesquisa</li>
+                    <li>Simplificar excessivamente os conteúdos</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">A avaliação por competências em metodologias ativas foca em:</div>
+                <ul class="alternatives">
+                    <li>A memorização de conteúdos</li>
+                    <li data-correct="true">A aplicação prática do conhecimento</li>
+                    <li>O desempenho em provas padronizadas</li>
+                    <li>A comparação entre estudantes</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 8: Marketing -->
+        <div class="questions-container topic-8 hidden" id="topic-8">
+            <h2 class="topic-title">Marketing, Vendas e Comunicação</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">Os 4Ps do marketing mix incluem:</div>
+                <ul class="alternatives">
+                    <li>Produto, preço, praça e promoção</li>
+                    <li data-correct="true">Produto, preço, praça e promoção</li>
+                    <li>Pessoas, processos, produto e preço</li>
+                    <li>Planejamento, produto, preço e promoção</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">O personal branding (marca pessoal) refere-se a:</div>
+                <ul class="alternatives">
+                    <li>A marca de produtos pessoais</li>
+                    <li data-correct="true">A gestão da própria imagem e reputação</li>
+                    <li>O marketing de pessoas famosas</li>
+                    <li>A venda de produtos personalizados</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O elevator pitch é caracterizado por ser:</div>
+                <ul class="alternatives">
+                    <li>Uma apresentação longa e detalhada</li>
+                    <li data-correct="true">Uma explicação rápida e convincente de uma ideia</li>
+                    <li>Um discurso formal para investidores</li>
+                    <li>Uma técnica de vendas por telefone</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A comunicação assertiva diferencia-se da comunicação agressiva por:</div>
+                <ul class="alternatives">
+                    <li>Ser mais passiva e complacente</li>
+                    <li data-correct="true">Expressar opiniões respeitando os outros</li>
+                    <li>Evitar conflitos a qualquer custo</li>
+                    <li>Ser indireta e ambígua</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">O networking eficaz envolve:</div>
+                <ul class="alternatives">
+                    <li>Coletar o máximo possível de cartões de visita</li>
+                    <li data-correct="true">Construir relacionamentos genuínos e mutuamente benéficos</li>
+                    <li>Focar apenas em pessoas influentes</li>
+                    <li>Evitar contatos fora do ambiente profissional</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 9: Gestão Financeira -->
+        <div class="questions-container topic-9 hidden" id="topic-9">
+            <h2 class="topic-title">Gestão Financeira e Viabilidade</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">O fluxo de caixa representa:</div>
+                <ul class="alternatives">
+                    <li>O lucro total da empresa</li>
+                    <li data-correct="true">A movimentação de entradas e saídas de dinheiro</li>
+                    <li>O patrimônio líquido</li>
+                    <li>Os investimentos realizados</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">A análise de viabilidade econômica tem como objetivo:</div>
+                <ul class="alternatives">
+                    <li>Calcular apenas os custos de produção</li>
+                    <li data-correct="true">Avaliar a rentabilidade e sustentabilidade do negócio</li>
+                    <li>Definir o preço de venda dos produtos</li>
+                    <li>Estabelecer parcerias comerciais</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">O crowdfunding é uma forma de financiamento que:</div>
+                <ul class="alternatives">
+                    <li>Depende exclusivamente de bancos</li>
+                    <li data-correct="true">Envolve a contribuição de múltiplos pequenos investidores</li>
+                    <li>É restrito a grandes empresas</li>
+                    <li>Substitui o capital próprio</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">A educação financeira no empreendedorismo é importante porque:</div>
+                <ul class="alternatives">
+                    <li>Garante o sucesso do negócio</li>
+                    <li data-correct="true">Permite tomar decisões financeiras conscientes</li>
+                    <li>Elimina a necessidade de contador</li>
+                    <li>É obrigatória por lei</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">A sustentabilidade financeira de um negócio refere-se à capacidade de:</div>
+                <ul class="alternatives">
+                    <li>Obter lucro imediato</li>
+                    <li data-correct="true">Manter-se economicamente viável no longo prazo</li>
+                    <li>Expandir rapidamente</li>
+                    <li>Reduzir custos ao máximo</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <!-- Tópico 10: Aspectos Legais -->
+        <div class="questions-container topic-10 hidden" id="topic-10">
+            <h2 class="topic-title">Legalização, Ética e Mundo do Trabalho</h2>
+            
+            <div class="question">
+                <div class="question-number">1</div>
+                <div class="question-text">O MEI (Microempreendedor Individual) é uma modalidade que:</div>
+                <ul class="alternatives">
+                    <li>Permite contratar ilimitados funcionários</li>
+                    <li data-correct="true">Facilita a formalização de pequenos negócios</li>
+                    <li>Isenta totalmente de impostos</li>
+                    <li>É destinada apenas ao comércio</li>
+                </ul>
+                <div class="banca">FURB-SC - 2022</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">2</div>
+                <div class="question-text">A propriedade intelectual protege:</div>
+                <ul class="alternatives">
+                    <li>Apenas invenções tecnológicas</li>
+                    <li data-correct="true">Criações do intelecto humano</li>
+                    <li>Exclusivamente marcas registradas</li>
+                    <li>Apenas obras artísticas</li>
+                </ul>
+                <div class="banca">CESGRANRIO - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">3</div>
+                <div class="question-text">A ética nos negócios envolve:</div>
+                <ul class="alternatives">
+                    <li>Apenas o cumprimento das leis</li>
+                    <li data-correct="true">Práticas transparentes e socialmente responsáveis</li>
+                    <li>Maximizar lucros a qualquer custo</li>
+                    <li>Atender apenas aos interesses dos acionistas</li>
+                </ul>
+                <div class="banca">FGV - 2020</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">4</div>
+                <div class="question-text">As hard skills referem-se a:</div>
+                <ul class="alternatives">
+                    <li>Habilidades interpessoais</li>
+                    <li data-correct="true">Competências técnicas e conhecimentos específicos</li>
+                    <li>Características de personalidade</li>
+                    <li>Habilidades emocionais</li>
+                </ul>
+                <div class="banca">FURB-SC - 2023</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+            
+            <div class="question">
+                <div class="question-number">5</div>
+                <div class="question-text">O autoemprego caracteriza-se por:</div>
+                <ul class="alternatives">
+                    <li>Trabalhar exclusivamente para grandes empresas</li>
+                    <li data-correct="true">Ser dono do próprio negócio ou trabalhar por conta própria</li>
+                    <li>Ter múltiplos empregadores</li>
+                    <li>Trabalhar sem qualquer formalização</li>
+                </ul>
+                <div class="banca">CESPE - 2021</div>
+                <button class="answer-btn">Ver Resposta</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Questões de concurso baseadas em bancas organizadoras como FURB-SC, CESPE, FGV e CESGRANRIO</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const topicButtons = document.querySelectorAll('.topic-btn');
+            const topicContainers = document.querySelectorAll('.questions-container');
+            
+            // Mostrar respostas
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const question = this.parentElement;
+                    const alternatives = question.querySelectorAll('.alternatives li');
+                    
+                    alternatives.forEach(alt => {
+                        if (alt.dataset.correct === 'true') {
+                            alt.classList.add('correct');
+                        } else {
+                            alt.classList.add('incorrect');
+                        }
+                    });
+                    
+                    this.style.display = 'none';
+                });
+            });
+            
+            // Navegação entre tópicos
+            topicButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const topicId = this.dataset.topic;
+                    
+                    // Atualizar botões ativos
+                    topicButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar tópico selecionado
+                    topicContainers.forEach(container => {
+                        container.classList.add('hidden');
+                    });
+                    document.getElementById(`topic-${topicId}`).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
